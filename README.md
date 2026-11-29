@@ -201,3 +201,11 @@ Known gaps:
 - Classic black-and-white cursors (`SetCursor`) show the system arrow. The
   game's color cursors are converted to SDL cursors at their original 16-point
   size.
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
