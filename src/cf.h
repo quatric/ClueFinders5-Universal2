@@ -12,17 +12,17 @@ namespace cf {
 enum Type { kString = 1, kNumber, kArray, kDictionary, kURL, kBundle, kUUID, kNotification, kOther };
 
 struct Obj {
-	Type type;
-	int refs = 1;
-	std::u16string str;               // kString
-	bool isFloat = false;             // kNumber
-	double dval = 0;
-	int64_t ival = 0;
-	std::vector<gaddr> items;         // kArray
-	std::vector<std::pair<gaddr, gaddr>> pairs; // kDictionary
-	bool cfCallbacks = true;          // items are CF objects (retain, CFEqual)
-	std::string path;                 // kURL, kBundle (POSIX path)
-	uint8_t uuid[16] = {};            // kUUID
+    Type type;
+    int refs = 1;
+    std::u16string str;   // kString
+    bool isFloat = false; // kNumber
+    double dval = 0;
+    int64_t ival = 0;
+    std::vector<gaddr> items;                   // kArray
+    std::vector<std::pair<gaddr, gaddr>> pairs; // kDictionary
+    bool cfCallbacks = true;                    // items are CF objects (retain, CFEqual)
+    std::string path;                           // kURL, kBundle (POSIX path)
+    uint8_t uuid[16] = {};                      // kUUID
 };
 
 // The object behind a guest CFTypeRef (constant strings included), or null

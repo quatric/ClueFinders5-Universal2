@@ -15,7 +15,10 @@ gaddr handleFromData(const void *data, uint32_t size);
 void disposeHandle(gaddr h);
 uint32_t handleSize(gaddr h);
 bool setHandleSize(gaddr h, uint32_t size);
-inline gaddr deref(gaddr h) { return emu::r32(h); }
+inline gaddr deref(gaddr h)
+{
+    return emu::r32(h);
+}
 bool isHandle(gaddr h);
 
 extern int16_t memErr;
