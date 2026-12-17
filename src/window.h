@@ -11,15 +11,15 @@ namespace ev {
 
 // An event target: the application, a window or a control
 struct Target {
-	struct Handler {
-		gaddr ref;   // EventHandlerRef
-		gaddr proc;
-		gaddr userData;
-		std::vector<std::pair<uint32_t, uint32_t>> types;
-	};
-	gaddr addr = 0;
-	std::vector<Handler> handlers; // most recently installed first
-	Target *parent = nullptr;
+    struct Handler {
+        gaddr ref; // EventHandlerRef
+        gaddr proc;
+        gaddr userData;
+        std::vector<std::pair<uint32_t, uint32_t>> types;
+    };
+    gaddr addr = 0;
+    std::vector<Handler> handlers; // most recently installed first
+    Target *parent = nullptr;
 };
 
 Target *appTarget();
@@ -28,16 +28,16 @@ gaddr newTarget(Target *t);
 
 // Events as the guest sees them (EventRef)
 struct Param {
-	uint32_t type;
-	std::vector<uint8_t> data;
+    uint32_t type;
+    std::vector<uint8_t> data;
 };
 struct Event {
-	uint32_t eventClass, kind;
-	double time;
-	int refs = 1;
-	std::vector<std::pair<uint32_t, Param>> params;
-	void set(uint32_t name, uint32_t type, const void *data, size_t size);
-	const Param *get(uint32_t name) const;
+    uint32_t eventClass, kind;
+    double time;
+    int refs = 1;
+    std::vector<std::pair<uint32_t, Param>> params;
+    void set(uint32_t name, uint32_t type, const void *data, size_t size);
+    const Param *get(uint32_t name) const;
 };
 gaddr newEvent(uint32_t eventClass, uint32_t kind);
 Event *event(gaddr ref);
@@ -60,27 +60,27 @@ namespace wm {
 struct Control;
 
 struct Window {
-	gaddr ref = 0;
-	qd::Port *port = nullptr;
-	qd::Rect bounds; // content area in global coordinates
-	uint32_t wclass = 0, attrs = 0;
-	bool visible = false;
-	std::string title;
-	uint32_t refCon = 0;
-	ev::Target target;
-	Control *root = nullptr;
-	qd::Rects invalid;
-	bool modalQuit = false;
-	int modalDepth = 0;
-	gaddr group = 0;
-	Window *sheetParent = nullptr;
-	uint32_t contentColor = 0xFFFFFFFF;
-	gaddr focus = 0; // ControlRef with keyboard focus
-	std::vector<std::pair<uint32_t, uint32_t>> props;
-	// Made with NewCWindow: redraws come as update events from
-	// WaitNextEvent rather than as Carbon window events
-	bool classic = false;
-	int16_t procID = 0;
+    gaddr ref = 0;
+    qd::Port *port = nullptr;
+    qd::Rect bounds; // content area in global coordinates
+    uint32_t wclass = 0, attrs = 0;
+    bool visible = false;
+    std::string title;
+    uint32_t refCon = 0;
+    ev::Target target;
+    Control *root = nullptr;
+    qd::Rects invalid;
+    bool modalQuit = false;
+    int modalDepth = 0;
+    gaddr group = 0;
+    Window *sheetParent = nullptr;
+    uint32_t contentColor = 0xFFFFFFFF;
+    gaddr focus = 0; // ControlRef with keyboard focus
+    std::vector<std::pair<uint32_t, uint32_t>> props;
+    // Made with NewCWindow: redraws come as update events from
+    // WaitNextEvent rather than as Carbon window events
+    bool classic = false;
+    int16_t procID = 0;
 };
 
 Window *window(gaddr ref);
